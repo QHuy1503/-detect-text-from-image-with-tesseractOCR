@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="#">
+    <link rel="stylesheet" href="./static/css/main.css">
+    <link rel="stylesheet" href="./static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="./static/js/jqueryui/jquery-ui.css">
+    <script src="./static/js/jquery-3.7.1.js"></script>
+    <script src="./static/js/jqueryui/jquery-ui.js"></script>
+    <script src="./static/js/main.js"></script>
+    <title>Home</title>
+</head>
+<body class="father">
+    <div class="container">
+        <div class="container_top">
+            <nav class="container_top__navbar">
+                <ul class="navbar_items">
+                    <li class="navbar_items__logo">
+                        <img src="https://icons.iconarchive.com/icons/ionic/ionicons/64/logo-amplify-icon.png" width="64" height="64">
+                    </li>
+                    <li class="navbar_items__name">
+                        Wii
+                    </li>
+                </ul>
+
+                <ul class="navbar_navigation">
+                    <li class="navbar_navigation__items">
+                        <a class="navbar_navigation__homepage" href="/redirect_homepage">
+                            <img src="https://icons.iconarchive.com/icons/custom-icon-design/mono-general-3/16/home-icon.png" width="16" height="16">
+                            Trang chủ
+                        </a>
+                    </li>
+                    <li class="navbar_navigation__items">
+                        <a class="navbar_navigation__introduce" href="">Giới thiệu</a>
+                    </li>
+                    <li class="navbar_navigation__items">
+                        <a class="navbar_navigation__productmanual" href="">Hướng dẫn</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="container_content">
+            <h1 class="container_content__title">Nhận Dạng Văn Bản Tiếng Việt</h1>
+            <div class="content_areaImg">
+                <p class="content_areaImg__title">Chọn ảnh mà bạn cần nhận dạng</p>
+                <p>
+                    {% with messages = get_flashed_messages() %}
+                      {% if messages %}
+                        <ul class=flashes>
+                        {% for message in messages %}
+                          <li style="color: red; list-style-type: none;">{{ message }}</li>
+                        {% endfor %}
+                        </ul>
+                      {% endif %}
+                    {% endwith %}
+                </p>
+                <form method="post" action="/" enctype="multipart/form-data" class="content_function__form">
+                    <div class="content_areaImg__control">
+                        <input type="file" name="files[]" multiple="true" autocomplete="off" required class="content_areaImg__fileImg">
+                        <input type="submit" value="Tải lên" class="content_areaImg__btn">
+                    </div>
+                </form>
+
+                {% if filenames %}
+                    {% for filename in filenames %}
+                        <div class="content_function__showimg">
+                            <img class="content_function__image" src="{{ url_for('display_image', filename=filename) }}"> 
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+            
+
+            <div class="container_content__result">
+                <div class="content_function">
+                    <audio controls>
+                        <source src="{{ file_audio }}" type="audio/mp3">                       
+                    </audio>
+                    <form action="/export" method="POST">
+                        <button name="export" class="content_function__select">Xuất file Word</button>
+                    </form>
+                    
+                </div>
+                {% if content %}
+                    <div class="content_result">
+                        <textarea class="content_result__text" name="ketqua" id="ketqua" cols="100" rows="20">
+                            {{ content }}
+                        </textarea>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="container_content__slogan">
+                <div class="content_slogan_modify col-lg-3 col-12">
+                    <h5 class="mb-2">Computer Vision</h5>
+                    <p class="mb-0">"Thị giác máy tính là một môn học khoa học liên quan đến lý thuyết đằng sau các hệ thống nhân tạo có trích xuất các thông tin từ các hình ảnh."</p>
+                    <img src="{{url_for('static', filename='images/computervision.png')}}" alt="" width="200px" height="100px">
+                </div>
+
+                <div class="content_slogan_modify col-lg-3 col-12"> 
+                    <h5 class="mb-2">Amit Ray</h5>
+                    <p class="mb-0">“Sức mạnh thực sự của AI không phải là ở việc nó có thể học, mà là khả năng học được từ dữ liệu.”</p>
+                    <img src="{{url_for('static', filename='images/AI.jpg')}}" alt="" width="200px" height="100px">
+                </div>
+                
+                <div class="content_slogan_modify col-lg-3 col-12">
+                    <h5 class="mb-2">Text To Speech</h5>
+                    <p class="mb-0">"Trên máy tính, tổng hợp giọng nói là việc tạo ra giọng nói của người từ đầu vào là văn bản hay các mã hóa việc phát âm."</p>
+                    <img src="{{url_for('static', filename='images/text-to-speech.jpg')}}" alt="" width="200px" height="100px">
+                </div>
+            </div>
+
+        </div>
+
+        <footer class="container_bottom">
+            <div class="container_bottom__social">
+                <ul class="social_items">
+                    <li class="social_style">
+                        <a href="https://www.facebook.com/">
+                            <img class="social_icon" src="https://icons.iconarchive.com/icons/aniket-suvarna/box-logo/48/bxl-facebook-icon.png" width="48" height="48">
+                        </a>
+                    </li>
+                    <li class="social_style">
+                        <a href="https://mail.google.com">
+                            <img class="social_icon" src="https://icons.iconarchive.com/icons/aniket-suvarna/box-logo/48/bxl-gmail-icon.png" width="48" height="48">
+                        </a>
+                    </li>
+                    <li class="social_style">
+                        <a href="https://www.tiktok.com/@qhuyy1503">
+                            <img class="social_icon" src="https://icons.iconarchive.com/icons/aniket-suvarna/box-logo/48/bxl-tiktok-icon.png" width="48" height="48">
+                        </a>
+                    </li>
+                    <li class="social_style">
+                        <a href="https://www.instagram.com/qhuyy_1715/">
+                            <img class="social_icon" src="https://icons.iconarchive.com/icons/aniket-suvarna/box-logo/48/bxl-instagram-alt-icon.png" width="48" height="48">
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="container_bottom__info">
+                <div class="info_author">
+                    <h5>@2024 Design by Quang Huy: huynhquanghuyhs@gmail.com</h5>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+</body>
+</html>
